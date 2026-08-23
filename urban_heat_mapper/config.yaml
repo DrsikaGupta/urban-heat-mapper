@@ -1,0 +1,63 @@
+# Configuration for Urban Heat Island Mapper
+
+# Data paths
+data:
+  train_images: "data/train/images/"
+  train_masks: "data/train/masks/"
+  val_images: "data/val/images/"
+  val_masks: "data/val/masks/"
+  test_images: "data/test/images/"
+  
+# Model parameters
+model:
+  architecture: "segformer"  # Options: unet, segformer, deeplabv3
+  backbone: "mit_b2"         # For SegFormer; use resnet34 for U-Net
+  num_classes: 5             # roofs, roads, trees, water, bare_soil
+  pretrained: true
+  input_size: 512            # Input image size (height x width)
+  
+# Training parameters
+training:
+  batch_size: 8
+  num_epochs: 50
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  scheduler: "cosine"        # Options: step, cosine, reduce_lr_on_plateau
+  early_stopping_patience: 10
+  device: "cuda"             # cuda or cpu
+  
+# Land cover classes
+classes:
+  0: "roofs"
+  1: "roads"
+  2: "trees"
+  3: "water"
+  4: "bare_soil"
+  
+# Heat risk algorithm parameters
+heat_risk:
+  roof_weight: 0.35          # High heat absorption
+  road_weight: 0.30          # High heat absorption
+  bare_soil_weight: 0.20     # Moderate heat absorption
+  trees_weight: -0.40        # Cooling effect
+  water_weight: -0.45        # Cooling effect
+  threshold_low: 0.3         # Low vulnerability threshold
+  threshold_high: 0.7        # High vulnerability threshold
+  
+# Visualization
+visualization:
+  colormap:
+    roofs: "#FF6B6B"         # Red
+    roads: "#95A5A6"         # Gray
+    trees: "#27AE60"         # Green
+    water: "#3498DB"         # Blue
+    bare_soil: "#D4AC6E"     # Tan
+  opacity: 0.7
+  map_zoom: 13
+  
+# Output paths
+output:
+  model_dir: "models/"
+  predictions_dir: "data/predictions/"
+  maps_dir: "data/maps/"
+  logs_dir: "logs/"
